@@ -1,6 +1,7 @@
 package com.solractabmx.lanzagit
 
 import android.content.ContentResolver
+import android.content.Context
 import android.net.Uri
 import androidx.documentfile.provider.DocumentFile
 import kotlinx.coroutines.Dispatchers
@@ -28,11 +29,12 @@ object ImportManager {
     private const val MAX_TOTAL_BYTES = 500L * 1024L * 1024L
 
     suspend fun importFolder(
+        context: Context,
         resolver: ContentResolver,
         treeUri: Uri,
         cacheDirectory: File
     ): ImportResult = withContext(Dispatchers.IO) {
-        val rootDocument = DocumentFile.fromTreeUri(resolver.contextOrNull(), treeUri)
+        val rootDocument = DocumentFile.fromTreeUri(context, treeUri)
             ?: throw IllegalArgumentException("No se pudo abrir la carpeta seleccionada.")
         val staging = prepareStaging(cacheDirectory)
         val tracker = Tracker(staging)
