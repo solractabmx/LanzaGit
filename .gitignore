@@ -1,0 +1,15 @@
+# Android / Gradle
+.gradle/
+**/build/
+local.properties
+.idea/
+*.iml
+.DS_Store
+
+# Web
+web/node_modules/
+web/.next/
+web/out/
+web/.vercel/
+web/.env*
+!web/.env.example
